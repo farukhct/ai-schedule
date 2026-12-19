@@ -124,7 +124,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
               <button
                 type="button"
                 onClick={handleDownloadSqlite}
-                className="px-3.5 py-2 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-2 shadow-xs transition-colors"
+                className="px-3.5 py-2 rounded-md btn-portal-primary font-semibold text-xs flex items-center gap-2 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-amber-400" />
                 <span>Download SQLite Database (.sqlite)</span>
@@ -236,7 +236,7 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
                   downloadBatInstaller(settings);
                   onShowToast('success', 'Saved Install-JusticeSchedule.bat to your Downloads folder!');
                 }}
-                className="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                className="w-full py-2 btn-portal-primary font-semibold rounded-md text-xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download Installer (.bat)</span>
@@ -447,40 +447,40 @@ export const SettingsBackupView: React.FC<SettingsBackupViewProps> = ({
             </div>
 
             {/* Live Visual Preview of Notices */}
-            <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800 space-y-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                Live Login Screen Preview
+            <div className="p-3.5 rounded-lg bg-[#F3F6F4] border border-[#DCE3DF] space-y-2">
+              <span className="text-[11px] font-semibold text-slate-600 block mb-1">
+                Live Sign-In Screen Preview
               </span>
-              
+
               {/* Notice 1 Preview */}
-              <div className="bg-[#1b2533] border border-white/10 rounded px-2.5 py-1.5 flex items-center text-[11px]">
-                <span className="font-bold text-white bg-rose-700 px-1.5 py-0.5 rounded mr-2 text-[10px] shrink-0 font-serif">
-                  জরুরি নোটিশঃ
+              <div className="bg-white border border-[#DCE3DF] rounded px-3 py-1.5 flex items-center text-xs">
+                <span className="font-semibold text-white bg-[#C81E1E] px-2 py-0.5 rounded mr-2.5 text-[11px] shrink-0">
+                  Urgent Notice
                 </span>
-                <span className="text-white truncate">
+                <span className="text-slate-800 truncate">
                   {formData.notice1 || '(Empty - will not display)'}
                 </span>
               </div>
 
               {/* Notice 2 Preview */}
-              <div className="bg-[#022F62]/90 border border-white/10 rounded px-2.5 py-1.5 flex items-center text-[11px]">
-                <span className="font-semibold text-cyan-200 mr-2 text-[10px] shrink-0">
-                  বিজ্ঞপ্তিঃ
+              <div className="bg-[#ECF6F1] border border-[#B7DFCB] rounded px-3 py-1.5 flex items-center text-xs">
+                <span className="font-semibold text-[#006A4E] mr-2.5 text-[11px] shrink-0">
+                  Notice
                 </span>
-                <span className="text-white truncate">
+                <span className="text-[#064E3B] truncate">
                   {formData.notice2 || '(Empty - will not display)'}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-200 flex justify-end">
+          <div className="pt-3 border-t border-[#E5EAE7] flex justify-end">
             <button
               type="submit"
               disabled={isSaving}
-              className="px-4 py-2 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50"
+              className="px-4 py-2 rounded-md btn-portal-primary font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
-              <Save className="w-3.5 h-3.5 text-amber-400" />
+              <Save className="w-3.5 h-3.5" />
               <span>{isSaving ? 'Saving...' : 'Save Settings'}</span>
             </button>
           </div>

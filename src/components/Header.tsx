@@ -1,14 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import {
-  User as UserIcon,
   LogOut,
-  ShieldCheck,
   Printer,
   Database,
   Download,
-  Globe,
-  Clock,
-  ExternalLink
+  Clock
 } from 'lucide-react';
 import { User, AppSettings } from '../types';
 import { GovtEmblem } from './GovtEmblem';
@@ -40,177 +36,121 @@ export const Header: React.FC<HeaderProps> = ({
       const now = new Date();
       setTimeStr(
         now.toLocaleDateString(lang === 'BN' ? 'bn-BD' : 'en-GB', {
-          weekday: 'short',
           day: '2-digit',
           month: 'short',
           year: 'numeric'
-        }) + ' ' +
-        now.toLocaleTimeString(lang === 'BN' ? 'bn-BD' : 'en-GB', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true
-        })
+        }) +
+          ' · ' +
+          now.toLocaleTimeString(lang === 'BN' ? 'bn-BD' : 'en-GB', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          })
       );
     };
 
     updateTime();
-    const interval = setInterval(updateTime, 1000);
+    const interval = setInterval(updateTime, 15000);
     return () => clearInterval(interval);
   }, [lang]);
 
   return (
-    <header className="no-print sticky top-0 z-30 shadow-md">
-      {/* Topmost Official Government Bar (Govt of Bangladesh) */}
-      <div className="bg-[#022F62] text-white border-b border-[#0e2a47] px-4 sm:px-6 py-1.5 text-xs">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          
-          {/* Government Name in Bangla & English */}
-          <div className="flex items-center gap-2">
-            <GovtEmblem size={22} className="shrink-0" />
-            <span className="font-semibold text-slate-100 hidden sm:inline">
-              গণপ্রজাতন্ত্রী বাংলাদেশ সরকার
+    <header className="no-print sticky top-0 z-30 bg-white border-b border-[#DCE3DF]">
+      <div className="portal-top-stripe w-full" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+        {/* Brand */}
+        <div className="flex items-center gap-3 min-w-0 shrink-0">
+          <GovtEmblem size={36} className="shrink-0" />
+          <div className="min-w-0">
+            <span className="block text-base sm:text-lg font-bold tracking-tight text-[#006A4E] font-display whitespace-nowrap truncate">
+              {settings.applicationName || 'Justice Schedule'}
             </span>
-            <span className="text-slate-400 hidden sm:inline">|</span>
-            <span className="text-slate-200">
-              Government of the People's Republic of Bangladesh
-            </span>
-          </div>
-
-          {/* Right Meta: Clock & Language Switcher */}
-          <div className="flex items-center gap-3 text-[11px] text-slate-300 ml-auto">
-            <div className="hidden md:flex items-center gap-1.5 text-cyan-200 font-mono">
-              <Clock className="w-3.5 h-3.5 text-cyan-400" />
-              <span>{timeStr}</span>
-            </div>
-
-            <div className="flex items-center bg-[#0e2a47] rounded p-0.5 border border-[#66A0C7]/40">
-              <button
-                type="button"
-                onClick={() => setLang('EN')}
-                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-colors cursor-pointer ${
-                  lang === 'EN'
-                    ? 'bg-[#006FB8] text-white shadow-xs'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                English
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('BN')}
-                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-colors cursor-pointer ${
-                  lang === 'BN'
-                    ? 'bg-[#006FB8] text-white shadow-xs'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                বাংলা
-              </button>
-            </div>
           </div>
         </div>
-      </div>
 
-      {/* Main Portal Navigation Header */}
-      <div className="bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          
-          {/* Brand Logo & Ministry Title */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#006FB8]/10 border border-[#006FB8]/30 flex items-center justify-center shrink-0">
-              <GovtEmblem size={32} />
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xl font-bold tracking-tight text-[#022F62] font-serif">
-                  {settings.applicationName || 'Justice Schedule'}
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                  Active
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-500 font-medium">
-                {lang === 'BN'
-                  ? 'আইন ও বিচার বিভাগ এবং অর্থ বিভাগ, বাংলাদেশ'
-                  : settings.organizationName || 'Finance Division & Law and Justice Division'}
-              </p>
-            </div>
+        {/* Utility Actions & User */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-1.5 text-xs text-slate-500 font-mono tabular-nums mr-1 whitespace-nowrap">
+            <Clock className="w-3.5 h-3.5 text-[#006A4E]" />
+            <span>{timeStr}</span>
           </div>
 
-          {/* Quick Action Buttons & User Profile */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            
-            {/* MSC Installer button */}
+          <div className="hidden sm:flex items-center p-0.5 bg-[#EFF3F1] rounded-md border border-[#DCE3DF]">
             <button
-              onClick={onOpenInstall}
-              title="Download Windows Console (.msc) & Desktop Installer"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#006FB8] hover:bg-[#005a96] rounded border border-[#005a96] transition-colors cursor-pointer shadow-xs"
+              type="button"
+              onClick={() => setLang('EN')}
+              className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                lang === 'EN' ? 'bg-white text-[#006A4E] shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              }`}
             >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Install .MSC</span>
+              EN
             </button>
-
-            {/* Print Report */}
             <button
-              onClick={onOpenPrint}
-              title="Print Schedule Report (Ctrl+P)"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded border border-slate-300 transition-colors cursor-pointer"
+              type="button"
+              onClick={() => setLang('BN')}
+              className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                lang === 'BN' ? 'bg-white text-[#006A4E] shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              }`}
             >
-              <Printer className="w-3.5 h-3.5 text-[#006FB8]" />
-              <span className="hidden sm:inline">Print</span>
+              বাংলা
             </button>
-
-            {/* Backup / DB */}
-            <button
-              onClick={onOpenBackup}
-              title="Database Backup & System Settings"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded border border-slate-300 transition-colors cursor-pointer"
-            >
-              <Database className="w-3.5 h-3.5 text-[#2C8CBC]" />
-              <span className="hidden sm:inline">Backup</span>
-            </button>
-
-            {/* Vertical Divider */}
-            <div className="h-6 w-px bg-slate-200 mx-1 hidden sm:block"></div>
-
-            {/* User Profile Info */}
-            <button
-              onClick={onOpenProfile}
-              className="flex items-center gap-2 p-1 rounded hover:bg-slate-50 transition-colors text-left"
-              title="View profile settings"
-            >
-              <div className="w-8 h-8 rounded-full bg-[#022F62] text-white flex items-center justify-center font-bold text-xs shadow-xs">
-                {user.fullName ? user.fullName.charAt(0).toUpperCase() : 'U'}
-              </div>
-              <div className="hidden md:block">
-                <div className="text-xs font-bold text-slate-900 flex items-center gap-1">
-                  {user.fullName}
-                  {user.role === 'Administrator' && (
-                    <span title="Administrator">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#006FB8]" />
-                    </span>
-                  )}
-                </div>
-                <div className="text-[10px] text-slate-500 font-medium">
-                  {user.role} · @{user.username}
-                </div>
-              </div>
-            </button>
-
-            {/* Logout Button */}
-            <button
-              onClick={onLogout}
-              title="Sign out of Justice Schedule"
-              className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:text-white bg-rose-50 hover:bg-rose-700 rounded border border-rose-200 hover:border-rose-700 transition-colors cursor-pointer ml-1"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Logout</span>
-            </button>
-
           </div>
+
+          <button
+            onClick={onOpenInstall}
+            title="Download Windows Console (.msc) & Desktop Installer"
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md btn-portal-secondary whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Install .MSC</span>
+          </button>
+
+          <button
+            onClick={onOpenPrint}
+            title="Print Schedule Report (Ctrl+P)"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-[#F3F6F4] rounded-md border border-[#DCE3DF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Printer className="w-3.5 h-3.5 text-[#006A4E]" />
+            <span className="hidden sm:inline">Print</span>
+          </button>
+
+          <button
+            onClick={onOpenBackup}
+            title="Database Backup & System Settings"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-[#F3F6F4] rounded-md border border-[#DCE3DF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Database className="w-3.5 h-3.5 text-[#006A4E]" />
+            <span>Backup</span>
+          </button>
+
+          <div className="h-6 w-px bg-[#DCE3DF] hidden sm:block" />
+
+          <button
+            onClick={onOpenProfile}
+            className="flex items-center gap-2 px-1.5 py-1 rounded-md hover:bg-[#F3F6F4] transition-colors text-left cursor-pointer shrink-0"
+            title="View profile"
+          >
+            <div className="w-8 h-8 rounded-full bg-[#006A4E] text-white flex items-center justify-center font-semibold text-xs">
+              {user.fullName ? user.fullName.charAt(0).toUpperCase() : 'U'}
+            </div>
+            <div className="hidden md:block leading-tight">
+              <div className="text-xs font-semibold text-slate-900 whitespace-nowrap max-w-[140px] truncate">
+                {user.fullName}
+              </div>
+              <div className="text-[11px] text-slate-500 whitespace-nowrap">
+                {user.role}
+              </div>
+            </div>
+          </button>
+
+          <button
+            onClick={onLogout}
+            title="Sign out"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#B42318] hover:text-white bg-white hover:bg-[#B42318] rounded-md border border-rose-200 hover:border-[#B42318] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Sign Out</span>
+          </button>
         </div>
       </div>
     </header>

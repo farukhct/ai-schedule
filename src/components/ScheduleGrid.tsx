@@ -120,28 +120,28 @@ export const ScheduleGrid: React.FC<ScheduleGridProps> = ({
       return <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 opacity-60" />;
     }
     return sortOrder === 'asc' ? (
-      <ArrowUp className="w-3.5 h-3.5 text-amber-500 font-bold" />
+      <ArrowUp className="w-3.5 h-3.5 text-emerald-100 font-bold" />
     ) : (
-      <ArrowDown className="w-3.5 h-3.5 text-amber-500 font-bold" />
+      <ArrowDown className="w-3.5 h-3.5 text-emerald-100 font-bold" />
     );
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-lg shadow-xs overflow-hidden">
+    <div className="bg-white border border-[#DCE3DF] rounded-lg overflow-hidden">
       {/* Search & Filter Section */}
-      <div className="p-4 bg-slate-50 border-b border-slate-200 space-y-3.5 search-panel">
+      <div className="p-4 bg-[#F8FBF9] border-b border-[#DCE3DF] space-y-3.5 search-panel">
         {/* Quick Date Filters */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/80 rounded-md">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#EBF1ED] rounded-md">
             {quickFilters.map((tab) => (
               <button
                 key={tab.key}
                 type="button"
                 onClick={() => onQuickDateFilterChange(tab.key)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded transition-all cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-semibold rounded transition-all cursor-pointer whitespace-nowrap ${
                   quickDateFilter === tab.key
-                    ? 'bg-[#006FB8] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? 'bg-[#006A4E] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
                 }`}
               >
                 {tab.label}
@@ -247,26 +247,26 @@ export const ScheduleGrid: React.FC<ScheduleGridProps> = ({
         </div>
 
         {/* Filter Action Buttons & Record Count Indicator */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/80">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#DCE3DF]">
           <div className="flex items-center gap-2">
             <button
               onClick={onApplySearch}
-              className="px-4 py-1.5 text-xs font-bold rounded bg-[#006FB8] hover:bg-[#005a96] text-white flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+              className="px-4 py-1.5 text-xs font-semibold rounded-md btn-portal-primary flex items-center gap-1.5 cursor-pointer"
             >
-              <Search className="w-3.5 h-3.5 text-[#D5F51F]" />
+              <Search className="w-3.5 h-3.5" />
               <span>Search</span>
             </button>
             <button
               onClick={onResetFilters}
-              className="px-3 py-1.5 text-xs font-semibold rounded bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 text-xs font-semibold rounded-md bg-white hover:bg-[#F3F6F4] text-slate-700 border border-[#CBD5D1] flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
               <span>Reset</span>
             </button>
           </div>
 
-          <div className="text-xs font-bold text-slate-700 bg-white px-3 py-1.5 rounded border border-slate-300">
-            Total Records: <span className="text-[#006FB8] font-serif font-bold text-sm">{totalRecords}</span>
+          <div className="text-xs font-medium text-slate-600">
+            Total Records: <span className="text-[#006A4E] font-bold tabular-nums text-sm">{totalRecords}</span>
           </div>
         </div>
       </div>
@@ -274,11 +274,11 @@ export const ScheduleGrid: React.FC<ScheduleGridProps> = ({
       {/* Schedule Data Grid Table */}
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
-          <thead className="bg-[#022F62] text-slate-100 sticky top-0 z-10 select-none">
+          <thead className="bg-[#006A4E] text-white sticky top-0 z-10 select-none">
             <tr>
               <th
                 onClick={() => onSortChange('serialNo')}
-                className="py-3 px-3.5 font-bold uppercase tracking-wider text-[11px] cursor-pointer hover:bg-[#006FB8] transition-colors w-24 text-center"
+                className="py-3 px-3.5 font-semibold text-xs cursor-pointer hover:bg-[#00543E] transition-colors w-24 text-center whitespace-nowrap"
               >
                 <div className="flex items-center justify-center gap-1">
                   <span>SL No</span>
@@ -288,7 +288,7 @@ export const ScheduleGrid: React.FC<ScheduleGridProps> = ({
 
               <th
                 onClick={() => onSortChange('scheduleDate')}
-                className="py-3 px-3.5 font-bold uppercase tracking-wider text-[11px] cursor-pointer hover:bg-[#006FB8] transition-colors w-28"
+                className="py-3 px-3.5 font-semibold text-xs cursor-pointer hover:bg-[#00543E] transition-colors w-28 whitespace-nowrap"
               >
                 <div className="flex items-center gap-1">
                   <span>Date</span>
@@ -298,7 +298,7 @@ export const ScheduleGrid: React.FC<ScheduleGridProps> = ({
 
               <th
                 onClick={() => onSortChange('scheduleTime')}
-                className="py-3 px-3.5 font-bold uppercase tracking-wider text-[11px] cursor-pointer hover:bg-[#006FB8] transition-colors w-24"
+                className="py-3 px-3.5 font-semibold text-xs cursor-pointer hover:bg-[#00543E] transition-colors w-24 whitespace-nowrap"
               >
                 <div className="flex items-center gap-1">
                   <span>Time</span>
@@ -308,7 +308,7 @@ export const ScheduleGrid: React.FC<ScheduleGridProps> = ({
 
               <th
                 onClick={() => onSortChange('venue')}
-                className="py-3 px-3.5 font-bold uppercase tracking-wider text-[11px] cursor-pointer hover:bg-[#006FB8] transition-colors w-44"
+                className="py-3 px-3.5 font-semibold text-xs cursor-pointer hover:bg-[#00543E] transition-colors w-44 whitespace-nowrap"
               >
                 <div className="flex items-center gap-1">
                   <span>Venue</span>
@@ -335,19 +335,19 @@ export const ScheduleGrid: React.FC<ScheduleGridProps> = ({
               schedules.map((schedule, idx) => (
                 <tr
                   key={schedule.scheduleId}
-                  className={`transition-colors hover:bg-[#006FB8]/5 ${
-                    idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'
+                  className={`transition-colors hover:bg-[#ECF6F1]/70 ${
+                    idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FBF9]'
                   }`}
                 >
-                  <td className="py-3 px-3.5 text-center font-serif font-bold text-slate-900">
+                  <td className="py-3 px-3.5 text-center font-mono font-semibold text-slate-900 tabular-nums">
                     {schedule.serialNo}
                   </td>
 
-                  <td className="py-3 px-3.5 font-semibold text-slate-800 whitespace-nowrap">
+                  <td className="py-3 px-3.5 font-medium text-slate-800 whitespace-nowrap tabular-nums">
                     {formatDisplayDate(schedule.scheduleDate)}
                   </td>
 
-                  <td className="py-3 px-3.5 font-bold text-[#006FB8] whitespace-nowrap font-mono">
+                  <td className="py-3 px-3.5 font-semibold text-[#006A4E] whitespace-nowrap font-mono tabular-nums">
                     {schedule.scheduleTime}
                   </td>
 
@@ -416,10 +416,10 @@ export const ScheduleGrid: React.FC<ScheduleGridProps> = ({
                     </p>
                     <button
                       onClick={onNewSchedule}
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-bold transition-colors shadow-xs"
+                      className="inline-flex items-center gap-2 px-4 py-2 btn-portal-primary rounded-md text-xs font-semibold cursor-pointer"
                     >
-                      <PlusCircle className="w-4 h-4 text-amber-400" />
-                      <span>+ Add New Schedule</span>
+                      <PlusCircle className="w-4 h-4" />
+                      <span>Add New Schedule</span>
                     </button>
                   </div>
                 </td>

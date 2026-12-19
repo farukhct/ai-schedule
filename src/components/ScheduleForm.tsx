@@ -400,7 +400,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 text-xs font-bold rounded bg-slate-900 hover:bg-slate-800 text-white shadow-xs flex items-center gap-1.5 transition-colors disabled:opacity-50"
+                className="px-4 py-2 text-xs font-semibold rounded-md btn-portal-primary flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 title="Save schedule to database (Ctrl+S)"
               >
                 <Save className="w-3.5 h-3.5 text-amber-400" />

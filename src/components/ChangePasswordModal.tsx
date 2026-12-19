@@ -74,10 +74,10 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs no-print">
       <div className="bg-white rounded-lg shadow-2xl border border-slate-300 w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-        <div className="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <div className="px-5 py-3.5 bg-[#006A4E] text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-amber-400" />
-            <h3 className="text-sm font-bold font-serif">Change Account Password</h3>
+            <KeyRound className="w-4 h-4 text-emerald-100" />
+            <h3 className="text-sm font-semibold font-display">Change Account Password</h3>
           </div>
           <button onClick={onClose} className="text-slate-400 hover:text-white">
             <X className="w-4 h-4" />
@@ -138,7 +138,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-1.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold flex items-center gap-1.5 shadow-xs disabled:opacity-50"
+              className="px-4 py-1.5 rounded-md btn-portal-primary font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <Check className="w-3.5 h-3.5 text-amber-400" />
               <span>{loading ? 'Saving...' : 'Update Password'}</span>

@@ -1,117 +1,134 @@
 @import "tailwindcss";
 
 :root {
-  --ibas-primary: #006FB8;
-  --ibas-primary-dark: #005a96;
-  --ibas-navy: #022F62;
-  --ibas-deep-navy: #0e2a47;
-  --ibas-teal: #2C8CBC;
-  --ibas-accent-yellow: #D5F51F;
-  --ibas-input-bg: #D9DAE6;
-  --ibas-input-text: #0068B3;
-  --ibas-border-blue: #66A0C7;
-  --ibas-body-bg: #f4f6fa;
+  --portal-green: #006A4E;
+  --portal-green-hover: #00543E;
+  --portal-green-deep: #064E3B;
+  --portal-green-soft: #ECF6F1;
+  --portal-green-border: #B7DFCB;
+  --portal-accent-red: #C81E1E;
+  --portal-canvas: #F3F6F4;
+  --portal-surface: #FFFFFF;
+  --portal-border: #DCE3DF;
+  --portal-text: #111827;
+  --portal-muted: #4B5563;
 }
 
 @layer base {
   body {
-    @apply bg-slate-100 text-slate-900 antialiased selection:bg-[#006FB8] selection:text-white;
+    background-color: var(--portal-canvas);
+    color: var(--portal-text);
+    @apply antialiased selection:bg-[#006A4E] selection:text-white;
+    font-family: "DM Sans", "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "SolaimanLipi", "Kalpurush";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "Hind Siliguri", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 }
 
-/* iBAS Spectrum Radial Gradient Background */
-.ibas-spectrum-bg {
-  background-color: #0e2a47;
-  background-image: 
-    radial-gradient(ellipse at 0% 50%, #0e2a47 0%, rgba(0, 128, 184, 0.95) 100%),
-    linear-gradient(135deg, rgba(2, 47, 98, 0.6) 0%, rgba(14, 42, 71, 0.8) 100%);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+/* Clean e-Return / Government e-Service subtle backdrop */
+.portal-auth-bg {
+  background-color: #F2F5F3;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(0, 106, 78, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(0, 106, 78, 0.05) 0%, transparent 45%),
+    linear-gradient(180deg, #F8FAF9 0%, #EFF3F1 100%);
 }
 
-/* iBAS Login Card styling */
-.ibas-login-card {
-  background-color: rgba(2, 47, 98, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(102, 160, 199, 0.35);
-  border-radius: 8px;
+/* Subtle top national stripe */
+.portal-top-stripe {
+  height: 3px;
+  background: linear-gradient(90deg, #006A4E 0%, #006A4E 78%, #DC2626 78%, #DC2626 100%);
 }
 
-/* iBAS Input Field styling */
-.ibas-input {
-  background-color: #D9DAE6 !important;
-  color: #0068B3 !important;
-  border: 1px solid #b8bacc !important;
-  border-radius: 4px;
+/* Clean portal card */
+.portal-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE3DF;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px -12px rgba(6, 78, 59, 0.12), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
-.ibas-input::placeholder {
-  color: #0068B3 !important;
-  opacity: 0.75;
+/* Clean white portal input */
+.portal-input {
+  background-color: #FFFFFF;
+  color: #111827;
+  border: 1px solid #CBD5D1;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.ibas-input:focus {
+.portal-input::placeholder {
+  color: #94A3B8;
+}
+
+.portal-input:hover {
+  border-color: #94A89E;
+}
+
+.portal-input:focus {
   outline: none;
-  border-color: #006FB8 !important;
-  box-shadow: 0 0 0 2px rgba(0, 111, 184, 0.25);
+  border-color: #006A4E;
+  box-shadow: 0 0 0 3px rgba(0, 106, 78, 0.14);
 }
 
-/* iBAS Buttons */
-.btn-ibas-primary {
-  background-color: #006FB8;
-  color: #ffffff;
-  transition: all 0.2s ease;
+/* Primary Bangladesh e-Service green button */
+.btn-portal-primary {
+  background-color: #006A4E;
+  color: #FFFFFF;
+  border: 1px solid #005B43;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
 }
 
-.btn-ibas-primary:hover {
-  background-color: #005a96;
+.btn-portal-primary:hover:not(:disabled) {
+  background-color: #00543E;
+  box-shadow: 0 4px 12px -4px rgba(0, 106, 78, 0.45);
 }
 
-.btn-ibas-extension {
-  background-color: rgba(2, 47, 98, 0.55);
-  border: 1px solid #66A0C7;
-  color: #ffffff;
-  transition: all 0.2s ease;
+.btn-portal-primary:active:not(:disabled) {
+  transform: translateY(0.5px);
 }
 
-.btn-ibas-extension:hover {
-  background-color: rgba(2, 47, 98, 0.85);
-  border-color: #a4c9e3;
-  color: #ffffff;
+.btn-portal-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 106, 78, 0.28);
 }
 
-.btn-ibas-highlight {
-  background-color: #2C8CBC;
-  color: #D5F51F !important;
-  border: 1px solid #1f6b94;
-  font-weight: 600;
-  transition: all 0.2s ease;
+/* Secondary outlined portal button */
+.btn-portal-secondary {
+  background-color: #FFFFFF;
+  color: #006A4E;
+  border: 1px solid #B7DFCB;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.btn-ibas-highlight:hover {
-  background-color: #24759e;
-  color: #ffffff !important;
+.btn-portal-secondary:hover:not(:disabled) {
+  background-color: #ECF6F1;
+  border-color: #006A4E;
+  color: #00543E;
 }
 
-/* Marquee scrolling ticker */
+/* Light portal notice marquee strip */
 .marquee-container {
   overflow: hidden;
   white-space: nowrap;
-  background-color: rgba(2, 47, 98, 0.65);
-  border: 1px solid rgba(102, 160, 199, 0.3);
+  background-color: #FFFFFF;
+  border: 1px solid #DCE3DF;
   border-radius: 6px;
 }
 
 .marquee-text {
-  color: #D5F51F;
+  color: #1F2937;
   display: inline-block;
   padding-left: 100%;
-  animation: ibas-marquee 38s linear infinite;
-  font-size: 0.875rem;
+  animation: portal-marquee 38s linear infinite;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
@@ -119,7 +136,7 @@
   animation-play-state: paused;
 }
 
-@keyframes ibas-marquee {
+@keyframes portal-marquee {
   0% {
     transform: translateX(0);
   }
@@ -128,17 +145,16 @@
   }
 }
 
-/* Blinking text effect from iBAS */
-@keyframes blink-effect {
-  0% { opacity: 1; }
-  50% { opacity: 0; }
-  100% { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-text {
+    animation: none;
+    padding-left: 0;
+  }
 }
 
-.blink-text {
-  color: #ff4d4d;
-  font-weight: bold;
-  animation: blink-effect 2s linear infinite;
+/* Tabular numerals utility for tables and counters */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Print specific styles */
@@ -260,16 +276,16 @@
 
 /* Custom crisp scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #F1F5F3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
-  border-radius: 3px;
+  background: #B0BDB6;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #006FB8;
+  background: #006A4E;
 }

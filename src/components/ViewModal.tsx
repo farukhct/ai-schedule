@@ -16,7 +16,7 @@ export const ViewModal: React.FC<ViewModalProps> = ({ schedule, onClose, onPrint
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs no-print">
       <div className="bg-white rounded-lg shadow-2xl border border-slate-300 w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Modal Header */}
-        <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#006A4E] text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold text-sm">
               #{schedule.serialNo}
@@ -124,7 +124,7 @@ export const ViewModal: React.FC<ViewModalProps> = ({ schedule, onClose, onPrint
           <button
             type="button"
             onClick={() => onPrint(schedule)}
-            className="px-4 py-2 text-xs font-bold rounded bg-slate-900 hover:bg-slate-800 text-white flex items-center gap-1.5 transition-colors shadow-xs"
+            className="px-4 py-2 text-xs font-semibold rounded-md btn-portal-primary flex items-center gap-1.5 cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5 text-amber-400" />
             <span>Print Hearing Record</span>

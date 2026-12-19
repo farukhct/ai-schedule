@@ -189,10 +189,10 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="px-3.5 py-1.5 text-xs font-bold rounded bg-slate-900 hover:bg-slate-800 text-white flex items-center gap-1.5 transition-colors shadow-xs"
+            className="px-3.5 py-2 text-xs font-semibold rounded-md btn-portal-primary flex items-center gap-1.5 cursor-pointer"
           >
-            <UserPlus className="w-4 h-4 text-amber-400" />
-            <span>+ Add New User</span>
+            <UserPlus className="w-4 h-4" />
+            <span>Add New User</span>
           </button>
         </div>
 
@@ -283,7 +283,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
           <div className="bg-white rounded-lg shadow-2xl border border-slate-300 w-full max-w-lg overflow-hidden">
-            <div className="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-[#006A4E] text-white flex items-center justify-between">
               <h3 className="text-sm font-bold font-serif">Create New User Account</h3>
               <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-white">
                 <X className="w-4 h-4" />
@@ -385,7 +385,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold"
+                  className="px-4 py-1.5 rounded-md btn-portal-primary font-semibold cursor-pointer"
                 >
                   Create Account
                 </button>
@@ -399,7 +399,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
       {editingUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
           <div className="bg-white rounded-lg shadow-2xl border border-slate-300 w-full max-w-md overflow-hidden">
-            <div className="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-[#006A4E] text-white flex items-center justify-between">
               <h3 className="text-sm font-bold font-serif">Edit User: @{editingUser.username}</h3>
               <button onClick={() => setEditingUser(null)} className="text-slate-400 hover:text-white">
                 <X className="w-4 h-4" />
@@ -459,7 +459,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold"
+                  className="px-4 py-1.5 rounded-md btn-portal-primary font-semibold cursor-pointer"
                 >
                   Save Changes
                 </button>
